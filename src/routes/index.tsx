@@ -1,26 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  Header, Hero, MarqueeBanner, Services, Process,
+  Breakdowns, About, Reviews, Faq, Team, Contacts, Footer,
+} from "@/components/landing/sections";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "TeleFix — Ремонт телевизоров в Мурино | Гарантия 12 месяцев" },
+      { name: "description", content: "Профессиональный ремонт телевизоров всех марок в Мурино. Бесплатная диагностика, выезд за 60 минут, гарантия 12 месяцев. Тел: 8 (812) 720-09-52" },
+      { property: "og:title", content: "TeleFix — Ремонт телевизоров в Мурино" },
+      { property: "og:description", content: "Профессиональный ремонт телевизоров. Диагностика бесплатно. Гарантия 12 месяцев." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
-
 function Index() {
-  return <PlaceholderIndex />;
+  return (
+    <main className="bg-paper text-ink">
+      <Header />
+      <Hero />
+      <MarqueeBanner />
+      <Services />
+      <Process />
+      <Breakdowns />
+      <About />
+      <Reviews />
+      <Faq />
+      <Team />
+      <Contacts />
+      <Footer />
+    </main>
+  );
 }
