@@ -306,35 +306,41 @@ export function Process() {
     <section id="process" className="bg-ink py-32 text-paper">
       <div className="mx-auto max-w-[1440px] px-5 md:px-20">
         <div className="px-0 md:px-6">
-          <SectionEyebrow num="02" label="Порядок работы" dark />
-          <h2 className="font-mono text-paper text-[40px] sm:text-[48px] lg:text-[56px] leading-[1] tracking-[-0.01em] mt-5">
-            КАК МЫ<br />РАБОТАЕМ
-          </h2>
+          <Reveal><SectionEyebrow num="02" label="Порядок работы" dark /></Reveal>
+          <Reveal delay={80}>
+            <h2 className="font-mono text-paper text-[40px] sm:text-[48px] lg:text-[56px] leading-[1] tracking-[-0.01em] mt-5">
+              КАК МЫ<br />РАБОТАЕМ
+            </h2>
+          </Reveal>
 
           <div className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
             {STEPS.map(({ n, icon: Icon, title, desc }, i) => (
-              <div key={n} className={`p-0 ${i < STEPS.length - 1 ? "lg:border-r lg:border-line-darker" : ""} ${i > 0 ? "lg:pl-8" : ""} pb-10 lg:pb-0 lg:pr-8`}>
-                <div className="font-mono text-[#222] text-[58px] leading-none">{n}</div>
-                <div className="mt-6 size-10 border border-[oklch(0.22_0_0)] flex items-center justify-center">
-                  <Icon className="size-[18px] text-paper" />
+              <Reveal key={n} variant="up" delay={i * 100} className={`${i < STEPS.length - 1 ? "lg:border-r lg:border-line-darker" : ""} ${i > 0 ? "lg:pl-8" : ""} pb-10 lg:pb-0 lg:pr-8`}>
+                <div className="group">
+                  <div className="font-mono text-[#222] text-[58px] leading-none transition-colors duration-500 group-hover:text-accent-blue">{n}</div>
+                  <div className="mt-6 size-10 border border-[oklch(0.22_0_0)] flex items-center justify-center transition-colors group-hover:border-paper">
+                    <Icon className="size-[18px] text-paper icon-pop" />
+                  </div>
+                  <h3 className="font-mono text-paper text-[14px] mt-12">{title}</h3>
+                  <p className="mt-3 text-[14px] leading-[1.625] text-muted-paper">{desc}</p>
                 </div>
-                <h3 className="font-mono text-paper text-[14px] mt-12">{title}</h3>
-                <p className="mt-3 text-[14px] leading-[1.625] text-muted-paper">{desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-20 border border-line-darker p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div>
-              <h3 className="font-mono text-paper text-[20px]">СЛОЖНЫЙ СЛУЧАЙ?</h3>
-              <p className="mt-2 text-[14px] text-muted-paper max-w-[600px]">
-                Мы беремся за любые неисправности. Если другие не смогли — обратитесь к нам.
-              </p>
+          <Reveal delay={100}>
+            <div className="mt-20 border border-line-darker p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 transition-colors hover:border-paper">
+              <div>
+                <h3 className="font-mono text-paper text-[20px]">СЛОЖНЫЙ СЛУЧАЙ?</h3>
+                <p className="mt-2 text-[14px] text-muted-paper max-w-[600px]">
+                  Мы беремся за любые неисправности. Если другие не смогли — обратитесь к нам.
+                </p>
+              </div>
+              <a href="#contacts" className="btn-anim bg-paper text-ink h-11 px-8 inline-flex items-center text-[14px] font-medium shrink-0">
+                Обсудить задачу
+              </a>
             </div>
-            <a href="#contacts" className="bg-paper text-ink h-11 px-8 inline-flex items-center text-[14px] font-medium shrink-0">
-              Обсудить задачу
-            </a>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
