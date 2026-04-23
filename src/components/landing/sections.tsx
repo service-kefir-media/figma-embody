@@ -11,6 +11,7 @@ import {
   ChevronLeftIcon, ChevronRightIcon, StarIcon, QuoteIcon, PlusIcon,
   ThermometerIcon, DropletIcon, AlertIcon, ClipboardIcon, FileTextIcon, SendIcon, CalendarIcon, ToolIcon,
 } from "./icons";
+import { Reveal } from "./reveal";
 
 const PHONE = "8 (812) 720-09-52";
 
@@ -51,18 +52,18 @@ export function Header() {
 
           <nav className="hidden lg:flex items-center gap-8">
             {links.map(([label, href]) => (
-              <a key={href} href={href} className="text-[14px] font-medium tracking-[0.025em] text-[oklch(0.7_0_0)] hover:text-paper transition-colors">
+              <a key={href} href={href} className="link-underline text-[14px] font-medium tracking-[0.025em] text-[oklch(0.7_0_0)] hover:text-paper transition-colors">
                 {label}
               </a>
             ))}
           </nav>
 
           <div className="flex items-center gap-4">
-            <a href={`tel:${PHONE.replace(/\D/g, "")}`} className="hidden md:flex items-center gap-2 text-[14px] text-paper">
+            <a href={`tel:${PHONE.replace(/\D/g, "")}`} className="hidden md:flex items-center gap-2 text-[14px] text-paper hover:text-accent-blue transition-colors">
               <PhoneIcon className="size-3.5" />
               <span>{PHONE}</span>
             </a>
-            <a href="#contacts" className="bg-paper text-ink h-10 px-5 flex items-center text-[14px] font-medium hover:bg-[oklch(0.92_0_0)] transition-colors">
+            <a href="#contacts" className="btn-anim bg-paper text-ink h-10 px-5 flex items-center text-[14px] font-medium hover:bg-[oklch(0.92_0_0)]">
               Вызвать мастера
             </a>
           </div>
@@ -89,36 +90,42 @@ export function Hero() {
             {/* Left column */}
             <div className="lg:pt-[37px]">
               {/* status pill */}
-              <div className="border border-line-dark inline-flex items-center gap-2 h-[34px] px-4">
-                <span className="size-2.5 rounded-full bg-accent-green opacity-60" />
-                <span className="text-[12px] tracking-[0.1em] uppercase text-[oklch(0.7_0_0)]">
-                  Работаем ежедневно с 7:00 до 23:00
-                </span>
-              </div>
+              <Reveal variant="up">
+                <div className="border border-line-dark inline-flex items-center gap-2 h-[34px] px-4">
+                  <span className="size-2.5 rounded-full bg-accent-green opacity-60 animate-pulse-soft" />
+                  <span className="text-[12px] tracking-[0.1em] uppercase text-[oklch(0.7_0_0)]">
+                    Работаем ежедневно с 7:00 до 23:00
+                  </span>
+                </div>
+              </Reveal>
 
               {/* Heading */}
               <h1 className="font-mono text-paper mt-16 leading-[0.95] tracking-[-0.025em] text-[48px] sm:text-[64px] lg:text-[88px]">
-                <span className="block">РЕМОНТ</span>
-                <span className="block">ТЕЛЕВИЗОРОВ</span>
-                <span className="block text-[#444] text-[20px] sm:text-[24px] lg:text-[28px] mt-3 font-mono">
+                <Reveal as="span" variant="up" delay={80} className="block">РЕМОНТ</Reveal>
+                <Reveal as="span" variant="up" delay={180} className="block">ТЕЛЕВИЗОРОВ</Reveal>
+                <Reveal as="span" variant="up" delay={280} className="block text-[#444] text-[20px] sm:text-[24px] lg:text-[28px] mt-3 font-mono">
                   В МУРИНО
-                </span>
+                </Reveal>
               </h1>
 
-              <p className="mt-8 max-w-[448px] text-[16px] leading-[1.625] text-[#888]">
-                Профессиональный ремонт телевизоров всех марок и производителей.
-                Диагностика бесплатно. Гарантия на все работы — 12 месяцев.
-              </p>
+              <Reveal delay={380}>
+                <p className="mt-8 max-w-[448px] text-[16px] leading-[1.625] text-[#888]">
+                  Профессиональный ремонт телевизоров всех марок и производителей.
+                  Диагностика бесплатно. Гарантия на все работы — 12 месяцев.
+                </p>
+              </Reveal>
 
-              <div className="mt-10 flex flex-wrap gap-3">
-                <a href="#contacts" className="bg-paper text-ink h-[54px] px-8 inline-flex items-center justify-center gap-3 text-[14px] font-medium hover:bg-[oklch(0.92_0_0)] transition-colors">
-                  Вызвать мастера
-                  <ArrowRightIcon className="size-4" />
-                </a>
-                <a href={`tel:${PHONE.replace(/\D/g, "")}`} className="border border-line-dark text-paper h-[54px] px-8 inline-flex items-center justify-center text-[14px] hover:bg-[oklch(0.22_0_0)] transition-colors">
-                  {PHONE}
-                </a>
-              </div>
+              <Reveal delay={460}>
+                <div className="mt-10 flex flex-wrap gap-3">
+                  <a href="#contacts" className="btn-anim group bg-paper text-ink h-[54px] px-8 inline-flex items-center justify-center gap-3 text-[14px] font-medium hover:bg-[oklch(0.92_0_0)]">
+                    Вызвать мастера
+                    <ArrowRightIcon className="size-4 btn-arrow" />
+                  </a>
+                  <a href={`tel:${PHONE.replace(/\D/g, "")}`} className="btn-anim border border-line-dark text-paper h-[54px] px-8 inline-flex items-center justify-center text-[14px] hover:bg-[oklch(0.22_0_0)] hover:border-paper">
+                    {PHONE}
+                  </a>
+                </div>
+              </Reveal>
 
               {/* Stats */}
               <div className="mt-12 pt-10 border-t border-line-darker grid grid-cols-3 gap-6">
@@ -126,22 +133,22 @@ export function Hero() {
                   ["5+", "лет опыта"],
                   ["3000+", "ремонтов"],
                   ["98%", "довольных"],
-                ].map(([num, label]) => (
-                  <div key={label}>
+                ].map(([num, label], i) => (
+                  <Reveal key={label} variant="up" delay={550 + i * 100}>
                     <div className="font-mono text-paper text-[28px] sm:text-[32px] leading-none">{num}</div>
                     <div className="mt-2 text-[12px] tracking-[0.1em] uppercase text-[#555]">{label}</div>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
 
             {/* Right column — TV image with overlapping badges */}
-            <div className="relative h-[400px] sm:h-[500px] lg:h-[560px]">
-              <div className="absolute inset-0 lg:left-6 overflow-hidden">
+            <Reveal variant="scale" delay={150} className="relative h-[400px] sm:h-[500px] lg:h-[560px]">
+              <div className="absolute inset-0 lg:left-6 overflow-hidden group">
                 <img
                   src={heroImg}
                   alt="Современный телевизор после ремонта"
-                  className="size-full object-cover"
+                  className="size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                   width={832}
                   height={1120}
                 />
@@ -155,7 +162,7 @@ export function Hero() {
               </div>
 
               {/* Badge: Гарантия (top-left) */}
-              <div className="absolute -left-2 sm:-left-8 top-10 bg-accent-blue-bg border border-accent-blue-border h-[70px] w-[139px] px-5 py-4 flex items-center gap-3">
+              <div className="absolute -left-2 sm:-left-8 top-10 bg-accent-blue-bg border border-accent-blue-border h-[70px] w-[139px] px-5 py-4 flex items-center gap-3 animate-float">
                 <ShieldIcon className="size-[18px] text-accent-blue shrink-0" />
                 <div>
                   <div className="font-mono text-paper text-[14px] leading-5">ГАРАНТИЯ</div>
@@ -164,7 +171,7 @@ export function Hero() {
               </div>
 
               {/* Badge: Выезд (right) */}
-              <div className="absolute right-2 sm:right-[-16px] top-[55%] bg-[oklch(0.20_0_0)] border border-[oklch(0.27_0_0)] h-[70px] w-[142px] px-5 py-4 flex items-center gap-3">
+              <div className="absolute right-2 sm:right-[-16px] top-[55%] bg-[oklch(0.20_0_0)] border border-[oklch(0.27_0_0)] h-[70px] w-[142px] px-5 py-4 flex items-center gap-3 animate-float-delayed">
                 <ClockIcon className="size-[18px] text-accent-yellow shrink-0" />
                 <div>
                   <div className="font-mono text-paper text-[14px] leading-5">ВЫЕЗД</div>
@@ -173,11 +180,11 @@ export function Hero() {
               </div>
 
               {/* Badge: Диагностика (bottom) */}
-              <div className="absolute left-1/2 -translate-x-1/2 bottom-2 sm:bottom-4 bg-[oklch(0.20_0_0)] border border-[oklch(0.27_0_0)] h-[42px] px-5 flex items-center gap-3 w-[211px]">
+              <div className="absolute left-1/2 -translate-x-1/2 bottom-2 sm:bottom-4 bg-[oklch(0.20_0_0)] border border-[oklch(0.27_0_0)] h-[42px] px-5 flex items-center gap-3 w-[211px] animate-float">
                 <CheckCircleIcon className="size-4 text-[oklch(0.7_0_0)] shrink-0" />
                 <span className="text-[12px] text-[oklch(0.7_0_0)]">Диагностика бесплатно</span>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
 
@@ -237,39 +244,47 @@ export function Services() {
     <section id="services" className="bg-paper-2 py-32">
       <div className="mx-auto max-w-[1440px] px-5 md:px-20">
         <div className="px-0 md:px-6">
-          <SectionEyebrow num="01" label="Услуги" />
-          <div className="mt-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-            <h2 className="font-mono text-ink text-[40px] sm:text-[48px] lg:text-[56px] leading-[1] tracking-[-0.01em]">
-              ЧТО МЫ<br />РЕМОНТИРУЕМ
-            </h2>
-            <p className="text-[16px] leading-[1.625] text-[oklch(0.45_0_0)] lg:text-right max-w-[384px]">
-              Ремонтируем телевизоры Samsung, LG, Sony, Philips, Hisense, TCL и других производителей
-            </p>
-          </div>
+          <Reveal>
+            <SectionEyebrow num="01" label="Услуги" />
+          </Reveal>
+          <Reveal delay={80}>
+            <div className="mt-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+              <h2 className="font-mono text-ink text-[40px] sm:text-[48px] lg:text-[56px] leading-[1] tracking-[-0.01em]">
+                ЧТО МЫ<br />РЕМОНТИРУЕМ
+              </h2>
+              <p className="text-[16px] leading-[1.625] text-[oklch(0.45_0_0)] lg:text-right max-w-[384px]">
+                Ремонтируем телевизоры Samsung, LG, Sony, Philips, Hisense, TCL и других производителей
+              </p>
+            </div>
+          </Reveal>
 
           <div className="mt-16 bg-paper-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-paper-3">
-              {SERVICES.map(({ icon: Icon, title, desc, price, time }) => (
-                <div key={title} className="bg-paper-2 p-8 h-[298px] flex flex-col">
-                  <div className="size-10 border border-paper-3 bg-[oklch(0.94_0.003_100)] flex items-center justify-center">
-                    <Icon className="size-[18px] text-ink" />
+              {SERVICES.map(({ icon: Icon, title, desc, price, time }, i) => (
+                <Reveal key={title} variant="up" delay={(i % 4) * 80}>
+                  <div className="group card-lift bg-paper-2 hover:bg-paper p-8 h-[298px] flex flex-col">
+                    <div className="size-10 border border-paper-3 bg-[oklch(0.94_0.003_100)] flex items-center justify-center">
+                      <Icon className="size-[18px] text-ink icon-pop" />
+                    </div>
+                    <h3 className="font-mono text-ink text-[14px] mt-14">{title}</h3>
+                    <p className="mt-3 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] flex-1">{desc}</p>
+                    <div className="mt-6 flex items-center justify-between">
+                      <span className="font-mono text-ink text-[18px]">{price}</span>
+                      <span className="text-[12px] text-muted-ink">{time}</span>
+                    </div>
                   </div>
-                  <h3 className="font-mono text-ink text-[14px] mt-14">{title}</h3>
-                  <p className="mt-3 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] flex-1">{desc}</p>
-                  <div className="mt-6 flex items-center justify-between">
-                    <span className="font-mono text-ink text-[18px]">{price}</span>
-                    <span className="text-[12px] text-muted-ink">{time}</span>
-                  </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
 
-          <div className="mt-12 flex justify-center">
-            <a href="#contacts" className="bg-ink text-paper h-[52px] px-10 inline-flex items-center text-[14px] font-medium hover:bg-[oklch(0.25_0_0)] transition-colors">
-              Получить консультацию бесплатно
-            </a>
-          </div>
+          <Reveal delay={100}>
+            <div className="mt-12 flex justify-center">
+              <a href="#contacts" className="btn-anim bg-ink text-paper h-[52px] px-10 inline-flex items-center text-[14px] font-medium hover:bg-[oklch(0.25_0_0)]">
+                Получить консультацию бесплатно
+              </a>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -291,35 +306,41 @@ export function Process() {
     <section id="process" className="bg-ink py-32 text-paper">
       <div className="mx-auto max-w-[1440px] px-5 md:px-20">
         <div className="px-0 md:px-6">
-          <SectionEyebrow num="02" label="Порядок работы" dark />
-          <h2 className="font-mono text-paper text-[40px] sm:text-[48px] lg:text-[56px] leading-[1] tracking-[-0.01em] mt-5">
-            КАК МЫ<br />РАБОТАЕМ
-          </h2>
+          <Reveal><SectionEyebrow num="02" label="Порядок работы" dark /></Reveal>
+          <Reveal delay={80}>
+            <h2 className="font-mono text-paper text-[40px] sm:text-[48px] lg:text-[56px] leading-[1] tracking-[-0.01em] mt-5">
+              КАК МЫ<br />РАБОТАЕМ
+            </h2>
+          </Reveal>
 
           <div className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
             {STEPS.map(({ n, icon: Icon, title, desc }, i) => (
-              <div key={n} className={`p-0 ${i < STEPS.length - 1 ? "lg:border-r lg:border-line-darker" : ""} ${i > 0 ? "lg:pl-8" : ""} pb-10 lg:pb-0 lg:pr-8`}>
-                <div className="font-mono text-[#222] text-[58px] leading-none">{n}</div>
-                <div className="mt-6 size-10 border border-[oklch(0.22_0_0)] flex items-center justify-center">
-                  <Icon className="size-[18px] text-paper" />
+              <Reveal key={n} variant="up" delay={i * 100} className={`${i < STEPS.length - 1 ? "lg:border-r lg:border-line-darker" : ""} ${i > 0 ? "lg:pl-8" : ""} pb-10 lg:pb-0 lg:pr-8`}>
+                <div className="group">
+                  <div className="font-mono text-[#222] text-[58px] leading-none transition-colors duration-500 group-hover:text-accent-blue">{n}</div>
+                  <div className="mt-6 size-10 border border-[oklch(0.22_0_0)] flex items-center justify-center transition-colors group-hover:border-paper">
+                    <Icon className="size-[18px] text-paper icon-pop" />
+                  </div>
+                  <h3 className="font-mono text-paper text-[14px] mt-12">{title}</h3>
+                  <p className="mt-3 text-[14px] leading-[1.625] text-muted-paper">{desc}</p>
                 </div>
-                <h3 className="font-mono text-paper text-[14px] mt-12">{title}</h3>
-                <p className="mt-3 text-[14px] leading-[1.625] text-muted-paper">{desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-20 border border-line-darker p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div>
-              <h3 className="font-mono text-paper text-[20px]">СЛОЖНЫЙ СЛУЧАЙ?</h3>
-              <p className="mt-2 text-[14px] text-muted-paper max-w-[600px]">
-                Мы беремся за любые неисправности. Если другие не смогли — обратитесь к нам.
-              </p>
+          <Reveal delay={100}>
+            <div className="mt-20 border border-line-darker p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 transition-colors hover:border-paper">
+              <div>
+                <h3 className="font-mono text-paper text-[20px]">СЛОЖНЫЙ СЛУЧАЙ?</h3>
+                <p className="mt-2 text-[14px] text-muted-paper max-w-[600px]">
+                  Мы беремся за любые неисправности. Если другие не смогли — обратитесь к нам.
+                </p>
+              </div>
+              <a href="#contacts" className="btn-anim bg-paper text-ink h-11 px-8 inline-flex items-center text-[14px] font-medium shrink-0">
+                Обсудить задачу
+              </a>
             </div>
-            <a href="#contacts" className="bg-paper text-ink h-11 px-8 inline-flex items-center text-[14px] font-medium shrink-0">
-              Обсудить задачу
-            </a>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -342,43 +363,49 @@ export function Breakdowns() {
     <section className="bg-paper py-32">
       <div className="mx-auto max-w-[1440px] px-5 md:px-20">
         <div className="px-0 md:px-6">
-          <SectionEyebrow num="03" label="Причины поломок" />
-          <div className="mt-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-            <h2 className="font-mono text-ink text-[40px] sm:text-[48px] lg:text-[56px] leading-[1] tracking-[-0.01em]">
-              ПОЧЕМУ<br />ЛОМАЮТСЯ ТВ?
-            </h2>
-            <p className="text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] lg:text-right max-w-[384px]">
-              Знание причины позволяет не только устранить поломку, но и предотвратить её повторение
-            </p>
-          </div>
+          <Reveal><SectionEyebrow num="03" label="Причины поломок" /></Reveal>
+          <Reveal delay={80}>
+            <div className="mt-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+              <h2 className="font-mono text-ink text-[40px] sm:text-[48px] lg:text-[56px] leading-[1] tracking-[-0.01em]">
+                ПОЧЕМУ<br />ЛОМАЮТСЯ ТВ?
+              </h2>
+              <p className="text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] lg:text-right max-w-[384px]">
+                Знание причины позволяет не только устранить поломку, но и предотвратить её повторение
+              </p>
+            </div>
+          </Reveal>
 
           <div className="mt-16 bg-paper-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px">
-              {BREAKDOWNS.map(({ icon: Icon, pct, title, desc }) => (
-                <div key={title} className="bg-paper p-10 h-[272px] flex flex-col">
-                  <div className="flex items-start justify-between">
-                    <div className="size-10 border border-paper-3 flex items-center justify-center">
-                      <Icon className="size-[18px] text-ink" />
+              {BREAKDOWNS.map(({ icon: Icon, pct, title, desc }, i) => (
+                <Reveal key={title} variant="up" delay={(i % 3) * 100}>
+                  <div className="group card-lift bg-paper hover:bg-paper-2 p-10 h-[272px] flex flex-col">
+                    <div className="flex items-start justify-between">
+                      <div className="size-10 border border-paper-3 flex items-center justify-center">
+                        <Icon className="size-[18px] text-ink icon-pop" />
+                      </div>
+                      <span className="border border-paper-3 h-[26px] px-3 inline-flex items-center text-[12px] text-[oklch(0.45_0_0)]">{pct}</span>
                     </div>
-                    <span className="border border-paper-3 h-[26px] px-3 inline-flex items-center text-[12px] text-[oklch(0.45_0_0)]">{pct}</span>
+                    <h3 className="font-mono text-ink text-[14px] mt-8">{title}</h3>
+                    <p className="mt-3 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)]">{desc}</p>
                   </div>
-                  <h3 className="font-mono text-ink text-[14px] mt-8">{title}</h3>
-                  <p className="mt-3 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)]">{desc}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
 
-          <div className="mt-8 relative overflow-hidden h-[280px]">
-            <img src={breakdownsImg} alt="Инструменты и компоненты для ремонта" className="absolute inset-0 size-full object-cover" loading="lazy" />
-            <div className="absolute inset-0 bg-ink/70" />
-            <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
-              <p className="font-mono text-paper text-[24px] sm:text-[32px] tracking-[-0.01em]">ЛЮБАЯ ПОЛОМКА — НЕ ПРИГОВОР</p>
-              <p className="mt-3 text-[14px] text-[oklch(0.7_0_0)] max-w-[600px]">
-                Мы восстанавливаем 97% телевизоров, которые к нам приносят
-              </p>
+          <Reveal variant="scale" delay={100}>
+            <div className="mt-8 relative overflow-hidden h-[280px] group">
+              <img src={breakdownsImg} alt="Инструменты и компоненты для ремонта" className="absolute inset-0 size-full object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-110" loading="lazy" />
+              <div className="absolute inset-0 bg-ink/70" />
+              <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
+                <p className="font-mono text-paper text-[24px] sm:text-[32px] tracking-[-0.01em]">ЛЮБАЯ ПОЛОМКА — НЕ ПРИГОВОР</p>
+                <p className="mt-3 text-[14px] text-[oklch(0.7_0_0)] max-w-[600px]">
+                  Мы восстанавливаем 97% телевизоров, которые к нам приносят
+                </p>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -392,55 +419,61 @@ export function About() {
     <section id="about" className="bg-paper-2 py-32">
       <div className="mx-auto max-w-[1440px] px-5 md:px-20">
         <div className="px-0 md:px-6">
-          <SectionEyebrow num="04" label="О компании" />
+          <Reveal><SectionEyebrow num="04" label="О компании" /></Reveal>
           <div className="mt-9 grid grid-cols-1 lg:grid-cols-2 gap-16">
             {/* Left */}
-            <div>
-              <h2 className="font-mono text-ink text-[36px] sm:text-[42px] lg:text-[48px] leading-[1] tracking-[-0.01em]">
-                TELEFIX —<br />НАДЁЖНЫЙ<br />СЕРВИС
-              </h2>
-              <div className="mt-8 space-y-5 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)]">
-                <p>
-                  <span className="text-ink font-bold">TeleFix</span> — профессиональный сервисный центр по ремонту телевизоров в Мурино (Ленинградская область). Мы работаем с 2019 года и за это время завоевали доверие тысяч клиентов благодаря честному подходу, прозрачным ценам и высокому качеству ремонта.
-                </p>
-                <p>
-                  Наши мастера имеют профильное техническое образование и регулярно проходят переподготовку по новейшим технологиям производства телевизионной техники. Мы ремонтируем телевизоры всех типов — LED, OLED, QLED, ЖК — любых размеров и производителей.
-                </p>
-                <p>
-                  Сервисный центр расположен по адресу: Петровский бульвар, 6к2 в Мурино. Удобный график работы — ежедневно с 7:00 до 23:00, без выходных и праздников.
-                </p>
-                <p>
-                  Каждый ремонт сопровождается официальной гарантией 12 месяцев и пакетом документов: договор, чек, гарантийный талон.
-                </p>
+            <Reveal variant="left">
+              <div>
+                <h2 className="font-mono text-ink text-[36px] sm:text-[42px] lg:text-[48px] leading-[1] tracking-[-0.01em]">
+                  TELEFIX —<br />НАДЁЖНЫЙ<br />СЕРВИС
+                </h2>
+                <div className="mt-8 space-y-5 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)]">
+                  <p>
+                    <span className="text-ink font-bold">TeleFix</span> — профессиональный сервисный центр по ремонту телевизоров в Мурино (Ленинградская область). Мы работаем с 2019 года и за это время завоевали доверие тысяч клиентов благодаря честному подходу, прозрачным ценам и высокому качеству ремонта.
+                  </p>
+                  <p>
+                    Наши мастера имеют профильное техническое образование и регулярно проходят переподготовку по новейшим технологиям производства телевизионной техники. Мы ремонтируем телевизоры всех типов — LED, OLED, QLED, ЖК — любых размеров и производителей.
+                  </p>
+                  <p>
+                    Сервисный центр расположен по адресу: Петровский бульвар, 6к2 в Мурино. Удобный график работы — ежедневно с 7:00 до 23:00, без выходных и праздников.
+                  </p>
+                  <p>
+                    Каждый ремонт сопровождается официальной гарантией 12 месяцев и пакетом документов: договор, чек, гарантийный талон.
+                  </p>
+                </div>
+                <div className="mt-10 flex flex-wrap gap-3">
+                  {["Официальное ИП", "Гарантийный талон", "Договор на работы", "Чек об оплате"].map(t => (
+                    <span key={t} className="border border-line-light h-[34px] px-4 inline-flex items-center text-[12px] text-[oklch(0.45_0_0)] transition-colors hover:border-ink hover:text-ink">{t}</span>
+                  ))}
+                </div>
               </div>
-              <div className="mt-10 flex flex-wrap gap-3">
-                {["Официальное ИП", "Гарантийный талон", "Договор на работы", "Чек об оплате"].map(t => (
-                  <span key={t} className="border border-line-light h-[34px] px-4 inline-flex items-center text-[12px] text-[oklch(0.45_0_0)]">{t}</span>
-                ))}
-              </div>
-            </div>
+            </Reveal>
 
             {/* Right */}
-            <div>
-              <div className="h-[340px] overflow-hidden">
-                <img src={aboutImg} alt="Сервисный центр TeleFix" className="size-full object-cover" loading="lazy" />
+            <Reveal variant="right" delay={120}>
+              <div>
+                <div className="h-[340px] overflow-hidden group">
+                  <img src={aboutImg} alt="Сервисный центр TeleFix" className="size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105" loading="lazy" />
+                </div>
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-px bg-paper-3">
+                  {[
+                    { icon: AwardIcon, big: "5+", label: "лет на рынке", sub: "Работаем с 2019 года" },
+                    { icon: SettingsIcon, big: "3000+", label: "ремонтов", sub: "За всё время работы" },
+                    { icon: TvIcon, big: "50+", label: "брендов", sub: "Samsung, LG, Sony и др." },
+                    { icon: MapPinIcon, big: "1", label: "сервис-центр", sub: "Мурино, Петровский бул., 6к2" },
+                  ].map(({ icon: Icon, big, label, sub }, i) => (
+                    <Reveal key={label} variant="up" delay={200 + i * 80}>
+                      <div className="group card-lift bg-paper-2 hover:bg-paper p-6 h-[156px]">
+                        <Icon className="size-4 text-ink icon-pop" />
+                        <div className="font-mono text-ink text-[28px] sm:text-[36px] mt-3 leading-none">{big}</div>
+                        <div className="mt-2 text-[14px] text-ink">{label}</div>
+                        <div className="mt-1 text-[12px] text-[oklch(0.45_0_0)]">{sub}</div>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
               </div>
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-px bg-paper-3">
-                {[
-                  { icon: AwardIcon, big: "5+", label: "лет на рынке", sub: "Работаем с 2019 года" },
-                  { icon: SettingsIcon, big: "3000+", label: "ремонтов", sub: "За всё время работы" },
-                  { icon: TvIcon, big: "50+", label: "брендов", sub: "Samsung, LG, Sony и др." },
-                  { icon: MapPinIcon, big: "1", label: "сервис-центр", sub: "Мурино, Петровский бул., 6к2" },
-                ].map(({ icon: Icon, big, label, sub }) => (
-                  <div key={label} className="bg-paper-2 p-6 h-[156px]">
-                    <Icon className="size-4 text-ink" />
-                    <div className="font-mono text-ink text-[28px] sm:text-[36px] mt-3 leading-none">{big}</div>
-                    <div className="mt-2 text-[14px] text-ink">{label}</div>
-                    <div className="mt-1 text-[12px] text-[oklch(0.45_0_0)]">{sub}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
@@ -480,26 +513,28 @@ export function Reviews() {
           </div>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-line-darker">
-            {REVIEWS.map(r => (
-              <div key={r.name} className="bg-ink p-10 flex flex-col min-h-[424px]">
-                <div className="flex items-center justify-between">
-                  <div className="flex gap-1">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <StarIcon key={i} className="size-3 text-accent-yellow" />
-                    ))}
+            {REVIEWS.map((r, i) => (
+              <Reveal key={r.name} variant="up" delay={i * 120}>
+                <div className="group card-lift bg-ink hover:bg-[oklch(0.16_0_0)] p-10 flex flex-col min-h-[424px]">
+                  <div className="flex items-center justify-between">
+                    <div className="flex gap-1">
+                      {Array.from({ length: 5 }).map((_, j) => (
+                        <StarIcon key={j} className="size-3 text-accent-yellow transition-transform duration-300" style={{ transitionDelay: `${j * 40}ms` }} />
+                      ))}
+                    </div>
+                    <span className="border border-line-dark h-[26px] px-3 inline-flex items-center text-[12px] text-muted-paper">{r.source}</span>
                   </div>
-                  <span className="border border-line-dark h-[26px] px-3 inline-flex items-center text-[12px] text-muted-paper">{r.source}</span>
-                </div>
-                <QuoteIcon className="size-5 text-line-dark mt-6" />
-                <p className="mt-4 text-[14px] leading-[1.625] text-[oklch(0.7_0_0)] flex-1">{r.text}</p>
-                <div className="mt-6 pt-6 border-t border-line-darker flex items-center gap-3">
-                  <div className="size-10 border border-line-dark flex items-center justify-center text-paper text-[14px]">{r.initials}</div>
-                  <div>
-                    <div className="text-paper text-[14px]">{r.name}</div>
-                    <div className="text-[12px] text-muted-paper">{r.date}</div>
+                  <QuoteIcon className="size-5 text-line-dark mt-6 transition-colors group-hover:text-accent-blue" />
+                  <p className="mt-4 text-[14px] leading-[1.625] text-[oklch(0.7_0_0)] flex-1">{r.text}</p>
+                  <div className="mt-6 pt-6 border-t border-line-darker flex items-center gap-3">
+                    <div className="size-10 border border-line-dark flex items-center justify-center text-paper text-[14px] transition-colors group-hover:border-paper">{r.initials}</div>
+                    <div>
+                      <div className="text-paper text-[14px]">{r.name}</div>
+                      <div className="text-[12px] text-muted-paper">{r.date}</div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
 
@@ -554,32 +589,36 @@ export function Faq() {
             <div className="lg:col-span-2">
               <div className="border-t border-line-light">
                 {FAQ.map((item, i) => (
-                  <details key={i} className="group border-b border-line-light" {...(i === 0 ? { open: true } : {})}>
-                    <summary className="list-none cursor-pointer py-6 flex items-center justify-between gap-4">
-                      <span className="text-ink text-[15px] font-medium">{item.q}</span>
-                      <span className="size-6 border border-line-light flex items-center justify-center shrink-0">
-                        <PlusIcon className="size-3 text-ink group-open:hidden" />
-                        <span className="hidden group-open:block">
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14" /></svg>
+                  <Reveal key={i} variant="up" delay={i * 50}>
+                    <details className="group border-b border-line-light transition-colors hover:bg-paper" {...(i === 0 ? { open: true } : {})}>
+                      <summary className="list-none cursor-pointer py-6 flex items-center justify-between gap-4 px-2 -mx-2">
+                        <span className="text-ink text-[15px] font-medium transition-colors group-hover:text-accent-blue">{item.q}</span>
+                        <span className="size-6 border border-line-light flex items-center justify-center shrink-0 transition-transform duration-300 group-open:rotate-180 group-hover:border-ink">
+                          <PlusIcon className="size-3 text-ink group-open:hidden" />
+                          <span className="hidden group-open:block">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14" /></svg>
+                          </span>
                         </span>
-                      </span>
-                    </summary>
-                    {item.a && (
-                      <div className="pb-6 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)]">{item.a}</div>
-                    )}
-                  </details>
+                      </summary>
+                      {item.a && (
+                        <div className="pb-6 px-2 -mx-2 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] animate-in fade-in slide-in-from-top-2 duration-500">{item.a}</div>
+                      )}
+                    </details>
+                  </Reveal>
                 ))}
               </div>
 
-              <div className="mt-10 border border-line-light p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-                <div>
-                  <p className="font-mono text-ink text-[18px]">ОСТАЛИСЬ ВОПРОСЫ?</p>
-                  <p className="mt-1 text-[14px] text-[oklch(0.45_0_0)]">Позвоните нам — ответим на любой вопрос бесплатно</p>
+              <Reveal delay={100}>
+                <div className="mt-10 border border-line-light p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6 transition-colors hover:border-ink">
+                  <div>
+                    <p className="font-mono text-ink text-[18px]">ОСТАЛИСЬ ВОПРОСЫ?</p>
+                    <p className="mt-1 text-[14px] text-[oklch(0.45_0_0)]">Позвоните нам — ответим на любой вопрос бесплатно</p>
+                  </div>
+                  <a href={`tel:${PHONE.replace(/\D/g, "")}`} className="btn-anim border border-ink text-ink h-11 px-8 inline-flex items-center text-[14px] shrink-0 hover:bg-ink hover:text-paper">
+                    {PHONE}
+                  </a>
                 </div>
-                <a href={`tel:${PHONE.replace(/\D/g, "")}`} className="border border-ink text-ink h-11 px-8 inline-flex items-center text-[14px] shrink-0">
-                  {PHONE}
-                </a>
-              </div>
+              </Reveal>
             </div>
           </div>
         </div>
@@ -613,29 +652,33 @@ export function Team() {
           </div>
 
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {TEAM.map(m => (
-              <div key={m.name} className="bg-paper-2">
-                <div className="h-[280px] overflow-hidden">
-                  <img src={m.img} alt={m.name} className="size-full object-cover" loading="lazy" />
-                </div>
-                <div className="p-6">
-                  <h3 className="font-mono text-ink text-[14px]">{m.name}</h3>
-                  <p className="mt-2 text-[14px] text-[oklch(0.45_0_0)]">{m.role}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    <span className="border border-line-light h-[26px] px-3 inline-flex items-center text-[12px] text-[oklch(0.45_0_0)]">{m.years}</span>
-                    <span className="text-[12px] text-[oklch(0.45_0_0)] inline-flex items-center">{m.spec}</span>
+            {TEAM.map((m, i) => (
+              <Reveal key={m.name} variant="up" delay={i * 100}>
+                <div className="group card-lift bg-paper-2 hover:bg-paper-3">
+                  <div className="h-[280px] overflow-hidden">
+                    <img src={m.img} alt={m.name} className="size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" loading="lazy" />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-mono text-ink text-[14px] transition-colors group-hover:text-accent-blue">{m.name}</h3>
+                    <p className="mt-2 text-[14px] text-[oklch(0.45_0_0)]">{m.role}</p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      <span className="border border-line-light h-[26px] px-3 inline-flex items-center text-[12px] text-[oklch(0.45_0_0)]">{m.years}</span>
+                      <span className="text-[12px] text-[oklch(0.45_0_0)] inline-flex items-center">{m.spec}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-12 border border-line-light p-8">
-            <p className="font-mono text-ink text-[14px]">СЕРТИФИКАЦИЯ И ОБУЧЕНИЕ</p>
-            <p className="mt-3 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] max-w-[700px]">
-              Все мастера TeleFix регулярно проходят профессиональное обучение в авторизованных центрах Samsung, LG и Sony. Мы используем оригинальные комплектующие и сертифицированное диагностическое оборудование.
-            </p>
-          </div>
+          <Reveal delay={100}>
+            <div className="mt-12 border border-line-light p-8 transition-colors hover:border-ink">
+              <p className="font-mono text-ink text-[14px]">СЕРТИФИКАЦИЯ И ОБУЧЕНИЕ</p>
+              <p className="mt-3 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] max-w-[700px]">
+                Все мастера TeleFix регулярно проходят профессиональное обучение в авторизованных центрах Samsung, LG и Sony. Мы используем оригинальные комплектующие и сертифицированное диагностическое оборудование.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -656,62 +699,66 @@ export function Contacts() {
 
           <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* Left — info */}
-            <div>
-              <div className="border-t border-[oklch(0.13_0_0)]">
-                {[
-                  { icon: PhoneIcon, label: "Телефон", main: PHONE, sub: "Звонки и WhatsApp" },
-                  { icon: ClockIcon, label: "График работы", main: "Ежедневно 7:00–23:00", sub: "Без выходных и праздников" },
-                  { icon: MapPinIcon, label: "Адрес", main: "Петровский бул., 6к2", sub: "Мурино, Ленинградская обл., 188666" },
-                ].map(({ icon: Icon, label, main, sub }) => (
-                  <div key={label} className="border-b border-[oklch(0.13_0_0)] flex gap-5 p-6">
-                    <div className="size-10 border border-line-dark flex items-center justify-center shrink-0">
-                      <Icon className="size-[17px] text-paper" />
+            <Reveal variant="left">
+              <div>
+                <div className="border-t border-[oklch(0.13_0_0)]">
+                  {[
+                    { icon: PhoneIcon, label: "Телефон", main: PHONE, sub: "Звонки и WhatsApp" },
+                    { icon: ClockIcon, label: "График работы", main: "Ежедневно 7:00–23:00", sub: "Без выходных и праздников" },
+                    { icon: MapPinIcon, label: "Адрес", main: "Петровский бул., 6к2", sub: "Мурино, Ленинградская обл., 188666" },
+                  ].map(({ icon: Icon, label, main, sub }) => (
+                    <div key={label} className="group border-b border-[oklch(0.13_0_0)] flex gap-5 p-6 transition-colors hover:bg-[oklch(0.16_0_0)]">
+                      <div className="size-10 border border-line-dark flex items-center justify-center shrink-0 transition-colors group-hover:border-paper">
+                        <Icon className="size-[17px] text-paper icon-pop" />
+                      </div>
+                      <div>
+                        <div className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">{label}</div>
+                        <div className="mt-1 text-[18px] text-paper">{main}</div>
+                        <div className="mt-1 text-[12px] text-muted-paper">{sub}</div>
+                      </div>
                     </div>
-                    <div>
-                      <div className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">{label}</div>
-                      <div className="mt-1 text-[18px] text-paper">{main}</div>
-                      <div className="mt-1 text-[12px] text-muted-paper">{sub}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
 
-              <div className="mt-10 border border-line-dark h-[200px] flex flex-col items-center justify-center text-center px-6">
-                <MapPinIcon className="size-4 text-accent-blue" />
-                <p className="mt-3 text-[14px] text-paper">Петровский бул., 6к2, Мурино</p>
-                <a href="https://maps.google.com" target="_blank" rel="noreferrer" className="mt-4 border border-line-dark h-[34px] px-4 inline-flex items-center text-[14px] text-paper">
-                  Открыть в Google Maps →
-                </a>
+                <div className="mt-10 border border-line-dark h-[200px] flex flex-col items-center justify-center text-center px-6 transition-colors hover:border-paper">
+                  <MapPinIcon className="size-4 text-accent-blue animate-pulse-soft" />
+                  <p className="mt-3 text-[14px] text-paper">Петровский бул., 6к2, Мурино</p>
+                  <a href="https://maps.google.com" target="_blank" rel="noreferrer" className="btn-anim mt-4 border border-line-dark h-[34px] px-4 inline-flex items-center text-[14px] text-paper hover:bg-[oklch(0.22_0_0)]">
+                    Открыть в Google Maps →
+                  </a>
+                </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right — form */}
-            <div className="border border-line-darker p-10">
-              <p className="font-mono text-paper text-[20px]">ОСТАВИТЬ ЗАЯВКУ</p>
-              <p className="mt-2 text-[14px] text-muted-paper">Перезвоним в течение 10 минут</p>
+            <Reveal variant="right" delay={120}>
+              <div className="border border-line-darker p-10 transition-colors hover:border-paper">
+                <p className="font-mono text-paper text-[20px]">ОСТАВИТЬ ЗАЯВКУ</p>
+                <p className="mt-2 text-[14px] text-muted-paper">Перезвоним в течение 10 минут</p>
 
-              <form className="mt-8 space-y-5" onSubmit={e => e.preventDefault()}>
-                <div>
-                  <label className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">Ваше имя</label>
-                  <input type="text" placeholder="Иван Иванов" className="mt-2 w-full bg-transparent border border-line-dark h-[46px] px-4 text-[14px] text-paper placeholder:text-[#444] focus:outline-none focus:border-paper" />
-                </div>
-                <div>
-                  <label className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">Телефон</label>
-                  <input type="tel" placeholder="+7 (___) ___-__-__" className="mt-2 w-full bg-transparent border border-line-dark h-[46px] px-4 text-[14px] text-paper placeholder:text-[#444] focus:outline-none focus:border-paper" />
-                </div>
-                <div>
-                  <label className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">Опишите проблему</label>
-                  <textarea rows={4} placeholder="Телевизор Samsung, не включается..." className="mt-2 w-full bg-transparent border border-line-dark p-4 text-[14px] text-paper placeholder:text-[#444] focus:outline-none focus:border-paper resize-none" />
-                </div>
-                <button type="submit" className="w-full bg-paper text-ink h-[52px] inline-flex items-center justify-center gap-3 text-[14px] font-medium hover:bg-[oklch(0.92_0_0)] transition-colors">
-                  Отправить заявку
-                  <SendIcon className="size-4" />
-                </button>
-                <p className="text-center text-[12px] text-muted-paper">
-                  Нажимая кнопку, вы соглашаетесь с обработкой персональных данных
-                </p>
-              </form>
-            </div>
+                <form className="mt-8 space-y-5" onSubmit={e => e.preventDefault()}>
+                  <div>
+                    <label className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">Ваше имя</label>
+                    <input type="text" placeholder="Иван Иванов" className="mt-2 w-full bg-transparent border border-line-dark h-[46px] px-4 text-[14px] text-paper placeholder:text-[#444] focus:outline-none focus:border-paper transition-colors" />
+                  </div>
+                  <div>
+                    <label className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">Телефон</label>
+                    <input type="tel" placeholder="+7 (___) ___-__-__" className="mt-2 w-full bg-transparent border border-line-dark h-[46px] px-4 text-[14px] text-paper placeholder:text-[#444] focus:outline-none focus:border-paper transition-colors" />
+                  </div>
+                  <div>
+                    <label className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">Опишите проблему</label>
+                    <textarea rows={4} placeholder="Телевизор Samsung, не включается..." className="mt-2 w-full bg-transparent border border-line-dark p-4 text-[14px] text-paper placeholder:text-[#444] focus:outline-none focus:border-paper resize-none transition-colors" />
+                  </div>
+                  <button type="submit" className="btn-anim group w-full bg-paper text-ink h-[52px] inline-flex items-center justify-center gap-3 text-[14px] font-medium hover:bg-[oklch(0.92_0_0)]">
+                    Отправить заявку
+                    <SendIcon className="size-4 btn-arrow" />
+                  </button>
+                  <p className="text-center text-[12px] text-muted-paper">
+                    Нажимая кнопку, вы соглашаетесь с обработкой персональных данных
+                  </p>
+                </form>
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>
