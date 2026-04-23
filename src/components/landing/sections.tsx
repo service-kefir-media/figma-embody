@@ -52,18 +52,18 @@ export function Header() {
 
           <nav className="hidden lg:flex items-center gap-8">
             {links.map(([label, href]) => (
-              <a key={href} href={href} className="text-[14px] font-medium tracking-[0.025em] text-[oklch(0.7_0_0)] hover:text-paper transition-colors">
+              <a key={href} href={href} className="link-underline text-[14px] font-medium tracking-[0.025em] text-[oklch(0.7_0_0)] hover:text-paper transition-colors">
                 {label}
               </a>
             ))}
           </nav>
 
           <div className="flex items-center gap-4">
-            <a href={`tel:${PHONE.replace(/\D/g, "")}`} className="hidden md:flex items-center gap-2 text-[14px] text-paper">
+            <a href={`tel:${PHONE.replace(/\D/g, "")}`} className="hidden md:flex items-center gap-2 text-[14px] text-paper hover:text-accent-blue transition-colors">
               <PhoneIcon className="size-3.5" />
               <span>{PHONE}</span>
             </a>
-            <a href="#contacts" className="bg-paper text-ink h-10 px-5 flex items-center text-[14px] font-medium hover:bg-[oklch(0.92_0_0)] transition-colors">
+            <a href="#contacts" className="btn-anim bg-paper text-ink h-10 px-5 flex items-center text-[14px] font-medium hover:bg-[oklch(0.92_0_0)]">
               Вызвать мастера
             </a>
           </div>
