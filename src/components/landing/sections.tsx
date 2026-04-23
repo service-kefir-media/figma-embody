@@ -513,26 +513,28 @@ export function Reviews() {
           </div>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-line-darker">
-            {REVIEWS.map(r => (
-              <div key={r.name} className="bg-ink p-10 flex flex-col min-h-[424px]">
-                <div className="flex items-center justify-between">
-                  <div className="flex gap-1">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <StarIcon key={i} className="size-3 text-accent-yellow" />
-                    ))}
+            {REVIEWS.map((r, i) => (
+              <Reveal key={r.name} variant="up" delay={i * 120}>
+                <div className="group card-lift bg-ink hover:bg-[oklch(0.16_0_0)] p-10 flex flex-col min-h-[424px]">
+                  <div className="flex items-center justify-between">
+                    <div className="flex gap-1">
+                      {Array.from({ length: 5 }).map((_, j) => (
+                        <StarIcon key={j} className="size-3 text-accent-yellow transition-transform duration-300" style={{ transitionDelay: `${j * 40}ms` }} />
+                      ))}
+                    </div>
+                    <span className="border border-line-dark h-[26px] px-3 inline-flex items-center text-[12px] text-muted-paper">{r.source}</span>
                   </div>
-                  <span className="border border-line-dark h-[26px] px-3 inline-flex items-center text-[12px] text-muted-paper">{r.source}</span>
-                </div>
-                <QuoteIcon className="size-5 text-line-dark mt-6" />
-                <p className="mt-4 text-[14px] leading-[1.625] text-[oklch(0.7_0_0)] flex-1">{r.text}</p>
-                <div className="mt-6 pt-6 border-t border-line-darker flex items-center gap-3">
-                  <div className="size-10 border border-line-dark flex items-center justify-center text-paper text-[14px]">{r.initials}</div>
-                  <div>
-                    <div className="text-paper text-[14px]">{r.name}</div>
-                    <div className="text-[12px] text-muted-paper">{r.date}</div>
+                  <QuoteIcon className="size-5 text-line-dark mt-6 transition-colors group-hover:text-accent-blue" />
+                  <p className="mt-4 text-[14px] leading-[1.625] text-[oklch(0.7_0_0)] flex-1">{r.text}</p>
+                  <div className="mt-6 pt-6 border-t border-line-darker flex items-center gap-3">
+                    <div className="size-10 border border-line-dark flex items-center justify-center text-paper text-[14px] transition-colors group-hover:border-paper">{r.initials}</div>
+                    <div>
+                      <div className="text-paper text-[14px]">{r.name}</div>
+                      <div className="text-[12px] text-muted-paper">{r.date}</div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
 
