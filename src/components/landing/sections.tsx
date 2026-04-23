@@ -419,55 +419,61 @@ export function About() {
     <section id="about" className="bg-paper-2 py-32">
       <div className="mx-auto max-w-[1440px] px-5 md:px-20">
         <div className="px-0 md:px-6">
-          <SectionEyebrow num="04" label="О компании" />
+          <Reveal><SectionEyebrow num="04" label="О компании" /></Reveal>
           <div className="mt-9 grid grid-cols-1 lg:grid-cols-2 gap-16">
             {/* Left */}
-            <div>
-              <h2 className="font-mono text-ink text-[36px] sm:text-[42px] lg:text-[48px] leading-[1] tracking-[-0.01em]">
-                TELEFIX —<br />НАДЁЖНЫЙ<br />СЕРВИС
-              </h2>
-              <div className="mt-8 space-y-5 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)]">
-                <p>
-                  <span className="text-ink font-bold">TeleFix</span> — профессиональный сервисный центр по ремонту телевизоров в Мурино (Ленинградская область). Мы работаем с 2019 года и за это время завоевали доверие тысяч клиентов благодаря честному подходу, прозрачным ценам и высокому качеству ремонта.
-                </p>
-                <p>
-                  Наши мастера имеют профильное техническое образование и регулярно проходят переподготовку по новейшим технологиям производства телевизионной техники. Мы ремонтируем телевизоры всех типов — LED, OLED, QLED, ЖК — любых размеров и производителей.
-                </p>
-                <p>
-                  Сервисный центр расположен по адресу: Петровский бульвар, 6к2 в Мурино. Удобный график работы — ежедневно с 7:00 до 23:00, без выходных и праздников.
-                </p>
-                <p>
-                  Каждый ремонт сопровождается официальной гарантией 12 месяцев и пакетом документов: договор, чек, гарантийный талон.
-                </p>
+            <Reveal variant="left">
+              <div>
+                <h2 className="font-mono text-ink text-[36px] sm:text-[42px] lg:text-[48px] leading-[1] tracking-[-0.01em]">
+                  TELEFIX —<br />НАДЁЖНЫЙ<br />СЕРВИС
+                </h2>
+                <div className="mt-8 space-y-5 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)]">
+                  <p>
+                    <span className="text-ink font-bold">TeleFix</span> — профессиональный сервисный центр по ремонту телевизоров в Мурино (Ленинградская область). Мы работаем с 2019 года и за это время завоевали доверие тысяч клиентов благодаря честному подходу, прозрачным ценам и высокому качеству ремонта.
+                  </p>
+                  <p>
+                    Наши мастера имеют профильное техническое образование и регулярно проходят переподготовку по новейшим технологиям производства телевизионной техники. Мы ремонтируем телевизоры всех типов — LED, OLED, QLED, ЖК — любых размеров и производителей.
+                  </p>
+                  <p>
+                    Сервисный центр расположен по адресу: Петровский бульвар, 6к2 в Мурино. Удобный график работы — ежедневно с 7:00 до 23:00, без выходных и праздников.
+                  </p>
+                  <p>
+                    Каждый ремонт сопровождается официальной гарантией 12 месяцев и пакетом документов: договор, чек, гарантийный талон.
+                  </p>
+                </div>
+                <div className="mt-10 flex flex-wrap gap-3">
+                  {["Официальное ИП", "Гарантийный талон", "Договор на работы", "Чек об оплате"].map(t => (
+                    <span key={t} className="border border-line-light h-[34px] px-4 inline-flex items-center text-[12px] text-[oklch(0.45_0_0)] transition-colors hover:border-ink hover:text-ink">{t}</span>
+                  ))}
+                </div>
               </div>
-              <div className="mt-10 flex flex-wrap gap-3">
-                {["Официальное ИП", "Гарантийный талон", "Договор на работы", "Чек об оплате"].map(t => (
-                  <span key={t} className="border border-line-light h-[34px] px-4 inline-flex items-center text-[12px] text-[oklch(0.45_0_0)]">{t}</span>
-                ))}
-              </div>
-            </div>
+            </Reveal>
 
             {/* Right */}
-            <div>
-              <div className="h-[340px] overflow-hidden">
-                <img src={aboutImg} alt="Сервисный центр TeleFix" className="size-full object-cover" loading="lazy" />
+            <Reveal variant="right" delay={120}>
+              <div>
+                <div className="h-[340px] overflow-hidden group">
+                  <img src={aboutImg} alt="Сервисный центр TeleFix" className="size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105" loading="lazy" />
+                </div>
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-px bg-paper-3">
+                  {[
+                    { icon: AwardIcon, big: "5+", label: "лет на рынке", sub: "Работаем с 2019 года" },
+                    { icon: SettingsIcon, big: "3000+", label: "ремонтов", sub: "За всё время работы" },
+                    { icon: TvIcon, big: "50+", label: "брендов", sub: "Samsung, LG, Sony и др." },
+                    { icon: MapPinIcon, big: "1", label: "сервис-центр", sub: "Мурино, Петровский бул., 6к2" },
+                  ].map(({ icon: Icon, big, label, sub }, i) => (
+                    <Reveal key={label} variant="up" delay={200 + i * 80}>
+                      <div className="group card-lift bg-paper-2 hover:bg-paper p-6 h-[156px]">
+                        <Icon className="size-4 text-ink icon-pop" />
+                        <div className="font-mono text-ink text-[28px] sm:text-[36px] mt-3 leading-none">{big}</div>
+                        <div className="mt-2 text-[14px] text-ink">{label}</div>
+                        <div className="mt-1 text-[12px] text-[oklch(0.45_0_0)]">{sub}</div>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
               </div>
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-px bg-paper-3">
-                {[
-                  { icon: AwardIcon, big: "5+", label: "лет на рынке", sub: "Работаем с 2019 года" },
-                  { icon: SettingsIcon, big: "3000+", label: "ремонтов", sub: "За всё время работы" },
-                  { icon: TvIcon, big: "50+", label: "брендов", sub: "Samsung, LG, Sony и др." },
-                  { icon: MapPinIcon, big: "1", label: "сервис-центр", sub: "Мурино, Петровский бул., 6к2" },
-                ].map(({ icon: Icon, big, label, sub }) => (
-                  <div key={label} className="bg-paper-2 p-6 h-[156px]">
-                    <Icon className="size-4 text-ink" />
-                    <div className="font-mono text-ink text-[28px] sm:text-[36px] mt-3 leading-none">{big}</div>
-                    <div className="mt-2 text-[14px] text-ink">{label}</div>
-                    <div className="mt-1 text-[12px] text-[oklch(0.45_0_0)]">{sub}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
