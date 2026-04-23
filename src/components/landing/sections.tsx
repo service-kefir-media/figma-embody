@@ -699,62 +699,66 @@ export function Contacts() {
 
           <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* Left — info */}
-            <div>
-              <div className="border-t border-[oklch(0.13_0_0)]">
-                {[
-                  { icon: PhoneIcon, label: "Телефон", main: PHONE, sub: "Звонки и WhatsApp" },
-                  { icon: ClockIcon, label: "График работы", main: "Ежедневно 7:00–23:00", sub: "Без выходных и праздников" },
-                  { icon: MapPinIcon, label: "Адрес", main: "Петровский бул., 6к2", sub: "Мурино, Ленинградская обл., 188666" },
-                ].map(({ icon: Icon, label, main, sub }) => (
-                  <div key={label} className="border-b border-[oklch(0.13_0_0)] flex gap-5 p-6">
-                    <div className="size-10 border border-line-dark flex items-center justify-center shrink-0">
-                      <Icon className="size-[17px] text-paper" />
+            <Reveal variant="left">
+              <div>
+                <div className="border-t border-[oklch(0.13_0_0)]">
+                  {[
+                    { icon: PhoneIcon, label: "Телефон", main: PHONE, sub: "Звонки и WhatsApp" },
+                    { icon: ClockIcon, label: "График работы", main: "Ежедневно 7:00–23:00", sub: "Без выходных и праздников" },
+                    { icon: MapPinIcon, label: "Адрес", main: "Петровский бул., 6к2", sub: "Мурино, Ленинградская обл., 188666" },
+                  ].map(({ icon: Icon, label, main, sub }) => (
+                    <div key={label} className="group border-b border-[oklch(0.13_0_0)] flex gap-5 p-6 transition-colors hover:bg-[oklch(0.16_0_0)]">
+                      <div className="size-10 border border-line-dark flex items-center justify-center shrink-0 transition-colors group-hover:border-paper">
+                        <Icon className="size-[17px] text-paper icon-pop" />
+                      </div>
+                      <div>
+                        <div className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">{label}</div>
+                        <div className="mt-1 text-[18px] text-paper">{main}</div>
+                        <div className="mt-1 text-[12px] text-muted-paper">{sub}</div>
+                      </div>
                     </div>
-                    <div>
-                      <div className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">{label}</div>
-                      <div className="mt-1 text-[18px] text-paper">{main}</div>
-                      <div className="mt-1 text-[12px] text-muted-paper">{sub}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
 
-              <div className="mt-10 border border-line-dark h-[200px] flex flex-col items-center justify-center text-center px-6">
-                <MapPinIcon className="size-4 text-accent-blue" />
-                <p className="mt-3 text-[14px] text-paper">Петровский бул., 6к2, Мурино</p>
-                <a href="https://maps.google.com" target="_blank" rel="noreferrer" className="mt-4 border border-line-dark h-[34px] px-4 inline-flex items-center text-[14px] text-paper">
-                  Открыть в Google Maps →
-                </a>
+                <div className="mt-10 border border-line-dark h-[200px] flex flex-col items-center justify-center text-center px-6 transition-colors hover:border-paper">
+                  <MapPinIcon className="size-4 text-accent-blue animate-pulse-soft" />
+                  <p className="mt-3 text-[14px] text-paper">Петровский бул., 6к2, Мурино</p>
+                  <a href="https://maps.google.com" target="_blank" rel="noreferrer" className="btn-anim mt-4 border border-line-dark h-[34px] px-4 inline-flex items-center text-[14px] text-paper hover:bg-[oklch(0.22_0_0)]">
+                    Открыть в Google Maps →
+                  </a>
+                </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right — form */}
-            <div className="border border-line-darker p-10">
-              <p className="font-mono text-paper text-[20px]">ОСТАВИТЬ ЗАЯВКУ</p>
-              <p className="mt-2 text-[14px] text-muted-paper">Перезвоним в течение 10 минут</p>
+            <Reveal variant="right" delay={120}>
+              <div className="border border-line-darker p-10 transition-colors hover:border-paper">
+                <p className="font-mono text-paper text-[20px]">ОСТАВИТЬ ЗАЯВКУ</p>
+                <p className="mt-2 text-[14px] text-muted-paper">Перезвоним в течение 10 минут</p>
 
-              <form className="mt-8 space-y-5" onSubmit={e => e.preventDefault()}>
-                <div>
-                  <label className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">Ваше имя</label>
-                  <input type="text" placeholder="Иван Иванов" className="mt-2 w-full bg-transparent border border-line-dark h-[46px] px-4 text-[14px] text-paper placeholder:text-[#444] focus:outline-none focus:border-paper" />
-                </div>
-                <div>
-                  <label className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">Телефон</label>
-                  <input type="tel" placeholder="+7 (___) ___-__-__" className="mt-2 w-full bg-transparent border border-line-dark h-[46px] px-4 text-[14px] text-paper placeholder:text-[#444] focus:outline-none focus:border-paper" />
-                </div>
-                <div>
-                  <label className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">Опишите проблему</label>
-                  <textarea rows={4} placeholder="Телевизор Samsung, не включается..." className="mt-2 w-full bg-transparent border border-line-dark p-4 text-[14px] text-paper placeholder:text-[#444] focus:outline-none focus:border-paper resize-none" />
-                </div>
-                <button type="submit" className="w-full bg-paper text-ink h-[52px] inline-flex items-center justify-center gap-3 text-[14px] font-medium hover:bg-[oklch(0.92_0_0)] transition-colors">
-                  Отправить заявку
-                  <SendIcon className="size-4" />
-                </button>
-                <p className="text-center text-[12px] text-muted-paper">
-                  Нажимая кнопку, вы соглашаетесь с обработкой персональных данных
-                </p>
-              </form>
-            </div>
+                <form className="mt-8 space-y-5" onSubmit={e => e.preventDefault()}>
+                  <div>
+                    <label className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">Ваше имя</label>
+                    <input type="text" placeholder="Иван Иванов" className="mt-2 w-full bg-transparent border border-line-dark h-[46px] px-4 text-[14px] text-paper placeholder:text-[#444] focus:outline-none focus:border-paper transition-colors" />
+                  </div>
+                  <div>
+                    <label className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">Телефон</label>
+                    <input type="tel" placeholder="+7 (___) ___-__-__" className="mt-2 w-full bg-transparent border border-line-dark h-[46px] px-4 text-[14px] text-paper placeholder:text-[#444] focus:outline-none focus:border-paper transition-colors" />
+                  </div>
+                  <div>
+                    <label className="text-[12px] tracking-[0.1em] uppercase text-muted-paper">Опишите проблему</label>
+                    <textarea rows={4} placeholder="Телевизор Samsung, не включается..." className="mt-2 w-full bg-transparent border border-line-dark p-4 text-[14px] text-paper placeholder:text-[#444] focus:outline-none focus:border-paper resize-none transition-colors" />
+                  </div>
+                  <button type="submit" className="btn-anim group w-full bg-paper text-ink h-[52px] inline-flex items-center justify-center gap-3 text-[14px] font-medium hover:bg-[oklch(0.92_0_0)]">
+                    Отправить заявку
+                    <SendIcon className="size-4 btn-arrow" />
+                  </button>
+                  <p className="text-center text-[12px] text-muted-paper">
+                    Нажимая кнопку, вы соглашаетесь с обработкой персональных данных
+                  </p>
+                </form>
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>
