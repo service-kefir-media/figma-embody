@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://figma-embody.lovable.app/sitemap.xml
