@@ -11,6 +11,7 @@ import {
   ChevronLeftIcon, ChevronRightIcon, StarIcon, QuoteIcon, PlusIcon,
   ThermometerIcon, DropletIcon, AlertIcon, ClipboardIcon, FileTextIcon, SendIcon, CalendarIcon, ToolIcon,
 } from "./icons";
+import { Reveal } from "./reveal";
 
 const PHONE = "8 (812) 720-09-52";
 
