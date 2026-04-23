@@ -589,32 +589,36 @@ export function Faq() {
             <div className="lg:col-span-2">
               <div className="border-t border-line-light">
                 {FAQ.map((item, i) => (
-                  <details key={i} className="group border-b border-line-light" {...(i === 0 ? { open: true } : {})}>
-                    <summary className="list-none cursor-pointer py-6 flex items-center justify-between gap-4">
-                      <span className="text-ink text-[15px] font-medium">{item.q}</span>
-                      <span className="size-6 border border-line-light flex items-center justify-center shrink-0">
-                        <PlusIcon className="size-3 text-ink group-open:hidden" />
-                        <span className="hidden group-open:block">
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14" /></svg>
+                  <Reveal key={i} variant="up" delay={i * 50}>
+                    <details className="group border-b border-line-light transition-colors hover:bg-paper" {...(i === 0 ? { open: true } : {})}>
+                      <summary className="list-none cursor-pointer py-6 flex items-center justify-between gap-4 px-2 -mx-2">
+                        <span className="text-ink text-[15px] font-medium transition-colors group-hover:text-accent-blue">{item.q}</span>
+                        <span className="size-6 border border-line-light flex items-center justify-center shrink-0 transition-transform duration-300 group-open:rotate-180 group-hover:border-ink">
+                          <PlusIcon className="size-3 text-ink group-open:hidden" />
+                          <span className="hidden group-open:block">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14" /></svg>
+                          </span>
                         </span>
-                      </span>
-                    </summary>
-                    {item.a && (
-                      <div className="pb-6 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)]">{item.a}</div>
-                    )}
-                  </details>
+                      </summary>
+                      {item.a && (
+                        <div className="pb-6 px-2 -mx-2 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] animate-in fade-in slide-in-from-top-2 duration-500">{item.a}</div>
+                      )}
+                    </details>
+                  </Reveal>
                 ))}
               </div>
 
-              <div className="mt-10 border border-line-light p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-                <div>
-                  <p className="font-mono text-ink text-[18px]">ОСТАЛИСЬ ВОПРОСЫ?</p>
-                  <p className="mt-1 text-[14px] text-[oklch(0.45_0_0)]">Позвоните нам — ответим на любой вопрос бесплатно</p>
+              <Reveal delay={100}>
+                <div className="mt-10 border border-line-light p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6 transition-colors hover:border-ink">
+                  <div>
+                    <p className="font-mono text-ink text-[18px]">ОСТАЛИСЬ ВОПРОСЫ?</p>
+                    <p className="mt-1 text-[14px] text-[oklch(0.45_0_0)]">Позвоните нам — ответим на любой вопрос бесплатно</p>
+                  </div>
+                  <a href={`tel:${PHONE.replace(/\D/g, "")}`} className="btn-anim border border-ink text-ink h-11 px-8 inline-flex items-center text-[14px] shrink-0 hover:bg-ink hover:text-paper">
+                    {PHONE}
+                  </a>
                 </div>
-                <a href={`tel:${PHONE.replace(/\D/g, "")}`} className="border border-ink text-ink h-11 px-8 inline-flex items-center text-[14px] shrink-0">
-                  {PHONE}
-                </a>
-              </div>
+              </Reveal>
             </div>
           </div>
         </div>
