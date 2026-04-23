@@ -280,7 +280,7 @@ export function Services() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-paper-3">
               {SERVICES.map(({ icon: Icon, title, desc, price, time }, i) => (
                 <Reveal key={title} variant="up" delay={(i % 4) * 80}>
-                  <div className="group card-lift bg-paper-2 hover:bg-paper p-8 h-[298px] flex flex-col">
+                  <div className="group card-lift bg-paper-2 hover:bg-paper p-8 lg:p-10 lg:pb-12 min-h-[298px] lg:min-h-[340px] flex flex-col">
                     {/* Square icon container — fixed equal width & height */}
                     <div className="size-10 aspect-square border border-paper-3 bg-[oklch(0.94_0.003_100)] flex items-center justify-center shrink-0">
                       <Icon className="size-[18px] text-ink icon-pop" />
