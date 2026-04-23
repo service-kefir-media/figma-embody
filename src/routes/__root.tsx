@@ -2,21 +2,62 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 
 import appCss from "../styles.css?url";
 
+const SITE_URL = "https://figma-embody.lovable.app";
+const TITLE = "TeleFix — Ремонт телевизоров в Мурино | Гарантия 12 месяцев";
+const DESCRIPTION = "Профессиональный ремонт телевизоров всех марок в Мурино. Бесплатная диагностика, выезд мастера за 60 минут, официальная гарантия 12 месяцев. Звоните: 8 (812) 720-09-52.";
+const OG_IMAGE = `${SITE_URL}/android-chrome-512.png`;
+
+const localBusinessLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "TeleFix",
+  description: DESCRIPTION,
+  url: SITE_URL,
+  telephone: "+78127200952",
+  image: OG_IMAGE,
+  priceRange: "₽₽",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Петровский бульвар, 6к2",
+    addressLocality: "Мурино",
+    addressRegion: "Ленинградская область",
+    postalCode: "188666",
+    addressCountry: "RU",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 60.0444,
+    longitude: 30.4514,
+  },
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    opens: "07:00",
+    closes: "23:00",
+  }],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.9",
+    reviewCount: "200",
+  },
+  areaServed: { "@type": "Place", name: "Мурино, Ленинградская область" },
+};
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Страница не найдена</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          К сожалению, такой страницы не существует или она была перемещена.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            На главную
           </Link>
         </div>
       </div>
@@ -29,23 +70,37 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Figma to Code Master converts Figma designs into pixel-perfect, production-ready code components." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Figma to Code Master converts Figma designs into pixel-perfect, production-ready code components." },
+      { name: "theme-color", content: "#111111" },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { name: "keywords", content: "ремонт телевизоров Мурино, ремонт ТВ Мурино, замена матрицы, ремонт подсветки, Smart TV, Samsung, LG, Sony, выезд мастера, диагностика бесплатно" },
+      { name: "author", content: "TeleFix" },
+      { name: "robots", content: "index, follow" },
+      { property: "og:locale", content: "ru_RU" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Lovable App" },
-      { name: "twitter:description", content: "Figma to Code Master converts Figma designs into pixel-perfect, production-ready code components." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/47225c1b-0bae-4dab-b044-6656c91ceb18/id-preview-a8fd7382--15e9746a-63b9-4248-a166-03227701a55d.lovable.app-1776949358676.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/47225c1b-0bae-4dab-b044-6656c91ceb18/id-preview-a8fd7382--15e9746a-63b9-4248-a166-03227701a55d.lovable.app-1776949358676.png" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:site_name", content: "TeleFix" },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "canonical", href: SITE_URL },
+      { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+      { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16.png" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/site.webmanifest" },
+    ],
+    scripts: [
       {
-        rel: "stylesheet",
-        href: appCss,
+        type: "application/ld+json",
+        children: JSON.stringify(localBusinessLd),
       },
     ],
   }),
@@ -56,7 +111,7 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <head>
         <HeadContent />
       </head>
