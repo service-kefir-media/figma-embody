@@ -244,39 +244,47 @@ export function Services() {
     <section id="services" className="bg-paper-2 py-32">
       <div className="mx-auto max-w-[1440px] px-5 md:px-20">
         <div className="px-0 md:px-6">
-          <SectionEyebrow num="01" label="Услуги" />
-          <div className="mt-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-            <h2 className="font-mono text-ink text-[40px] sm:text-[48px] lg:text-[56px] leading-[1] tracking-[-0.01em]">
-              ЧТО МЫ<br />РЕМОНТИРУЕМ
-            </h2>
-            <p className="text-[16px] leading-[1.625] text-[oklch(0.45_0_0)] lg:text-right max-w-[384px]">
-              Ремонтируем телевизоры Samsung, LG, Sony, Philips, Hisense, TCL и других производителей
-            </p>
-          </div>
+          <Reveal>
+            <SectionEyebrow num="01" label="Услуги" />
+          </Reveal>
+          <Reveal delay={80}>
+            <div className="mt-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+              <h2 className="font-mono text-ink text-[40px] sm:text-[48px] lg:text-[56px] leading-[1] tracking-[-0.01em]">
+                ЧТО МЫ<br />РЕМОНТИРУЕМ
+              </h2>
+              <p className="text-[16px] leading-[1.625] text-[oklch(0.45_0_0)] lg:text-right max-w-[384px]">
+                Ремонтируем телевизоры Samsung, LG, Sony, Philips, Hisense, TCL и других производителей
+              </p>
+            </div>
+          </Reveal>
 
           <div className="mt-16 bg-paper-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-paper-3">
-              {SERVICES.map(({ icon: Icon, title, desc, price, time }) => (
-                <div key={title} className="bg-paper-2 p-8 h-[298px] flex flex-col">
-                  <div className="size-10 border border-paper-3 bg-[oklch(0.94_0.003_100)] flex items-center justify-center">
-                    <Icon className="size-[18px] text-ink" />
+              {SERVICES.map(({ icon: Icon, title, desc, price, time }, i) => (
+                <Reveal key={title} variant="up" delay={(i % 4) * 80}>
+                  <div className="group card-lift bg-paper-2 hover:bg-paper p-8 h-[298px] flex flex-col">
+                    <div className="size-10 border border-paper-3 bg-[oklch(0.94_0.003_100)] flex items-center justify-center">
+                      <Icon className="size-[18px] text-ink icon-pop" />
+                    </div>
+                    <h3 className="font-mono text-ink text-[14px] mt-14">{title}</h3>
+                    <p className="mt-3 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] flex-1">{desc}</p>
+                    <div className="mt-6 flex items-center justify-between">
+                      <span className="font-mono text-ink text-[18px]">{price}</span>
+                      <span className="text-[12px] text-muted-ink">{time}</span>
+                    </div>
                   </div>
-                  <h3 className="font-mono text-ink text-[14px] mt-14">{title}</h3>
-                  <p className="mt-3 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] flex-1">{desc}</p>
-                  <div className="mt-6 flex items-center justify-between">
-                    <span className="font-mono text-ink text-[18px]">{price}</span>
-                    <span className="text-[12px] text-muted-ink">{time}</span>
-                  </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
 
-          <div className="mt-12 flex justify-center">
-            <a href="#contacts" className="bg-ink text-paper h-[52px] px-10 inline-flex items-center text-[14px] font-medium hover:bg-[oklch(0.25_0_0)] transition-colors">
-              Получить консультацию бесплатно
-            </a>
-          </div>
+          <Reveal delay={100}>
+            <div className="mt-12 flex justify-center">
+              <a href="#contacts" className="btn-anim bg-ink text-paper h-[52px] px-10 inline-flex items-center text-[14px] font-medium hover:bg-[oklch(0.25_0_0)]">
+                Получить консультацию бесплатно
+              </a>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
