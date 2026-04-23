@@ -90,36 +90,42 @@ export function Hero() {
             {/* Left column */}
             <div className="lg:pt-[37px]">
               {/* status pill */}
-              <div className="border border-line-dark inline-flex items-center gap-2 h-[34px] px-4">
-                <span className="size-2.5 rounded-full bg-accent-green opacity-60" />
-                <span className="text-[12px] tracking-[0.1em] uppercase text-[oklch(0.7_0_0)]">
-                  Работаем ежедневно с 7:00 до 23:00
-                </span>
-              </div>
+              <Reveal variant="up">
+                <div className="border border-line-dark inline-flex items-center gap-2 h-[34px] px-4">
+                  <span className="size-2.5 rounded-full bg-accent-green opacity-60 animate-pulse-soft" />
+                  <span className="text-[12px] tracking-[0.1em] uppercase text-[oklch(0.7_0_0)]">
+                    Работаем ежедневно с 7:00 до 23:00
+                  </span>
+                </div>
+              </Reveal>
 
               {/* Heading */}
               <h1 className="font-mono text-paper mt-16 leading-[0.95] tracking-[-0.025em] text-[48px] sm:text-[64px] lg:text-[88px]">
-                <span className="block">РЕМОНТ</span>
-                <span className="block">ТЕЛЕВИЗОРОВ</span>
-                <span className="block text-[#444] text-[20px] sm:text-[24px] lg:text-[28px] mt-3 font-mono">
+                <Reveal as="span" variant="up" delay={80} className="block">РЕМОНТ</Reveal>
+                <Reveal as="span" variant="up" delay={180} className="block">ТЕЛЕВИЗОРОВ</Reveal>
+                <Reveal as="span" variant="up" delay={280} className="block text-[#444] text-[20px] sm:text-[24px] lg:text-[28px] mt-3 font-mono">
                   В МУРИНО
-                </span>
+                </Reveal>
               </h1>
 
-              <p className="mt-8 max-w-[448px] text-[16px] leading-[1.625] text-[#888]">
-                Профессиональный ремонт телевизоров всех марок и производителей.
-                Диагностика бесплатно. Гарантия на все работы — 12 месяцев.
-              </p>
+              <Reveal delay={380}>
+                <p className="mt-8 max-w-[448px] text-[16px] leading-[1.625] text-[#888]">
+                  Профессиональный ремонт телевизоров всех марок и производителей.
+                  Диагностика бесплатно. Гарантия на все работы — 12 месяцев.
+                </p>
+              </Reveal>
 
-              <div className="mt-10 flex flex-wrap gap-3">
-                <a href="#contacts" className="bg-paper text-ink h-[54px] px-8 inline-flex items-center justify-center gap-3 text-[14px] font-medium hover:bg-[oklch(0.92_0_0)] transition-colors">
-                  Вызвать мастера
-                  <ArrowRightIcon className="size-4" />
-                </a>
-                <a href={`tel:${PHONE.replace(/\D/g, "")}`} className="border border-line-dark text-paper h-[54px] px-8 inline-flex items-center justify-center text-[14px] hover:bg-[oklch(0.22_0_0)] transition-colors">
-                  {PHONE}
-                </a>
-              </div>
+              <Reveal delay={460}>
+                <div className="mt-10 flex flex-wrap gap-3">
+                  <a href="#contacts" className="btn-anim group bg-paper text-ink h-[54px] px-8 inline-flex items-center justify-center gap-3 text-[14px] font-medium hover:bg-[oklch(0.92_0_0)]">
+                    Вызвать мастера
+                    <ArrowRightIcon className="size-4 btn-arrow" />
+                  </a>
+                  <a href={`tel:${PHONE.replace(/\D/g, "")}`} className="btn-anim border border-line-dark text-paper h-[54px] px-8 inline-flex items-center justify-center text-[14px] hover:bg-[oklch(0.22_0_0)] hover:border-paper">
+                    {PHONE}
+                  </a>
+                </div>
+              </Reveal>
 
               {/* Stats */}
               <div className="mt-12 pt-10 border-t border-line-darker grid grid-cols-3 gap-6">
@@ -127,22 +133,22 @@ export function Hero() {
                   ["5+", "лет опыта"],
                   ["3000+", "ремонтов"],
                   ["98%", "довольных"],
-                ].map(([num, label]) => (
-                  <div key={label}>
+                ].map(([num, label], i) => (
+                  <Reveal key={label} variant="up" delay={550 + i * 100}>
                     <div className="font-mono text-paper text-[28px] sm:text-[32px] leading-none">{num}</div>
                     <div className="mt-2 text-[12px] tracking-[0.1em] uppercase text-[#555]">{label}</div>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
 
             {/* Right column — TV image with overlapping badges */}
-            <div className="relative h-[400px] sm:h-[500px] lg:h-[560px]">
-              <div className="absolute inset-0 lg:left-6 overflow-hidden">
+            <Reveal variant="scale" delay={150} className="relative h-[400px] sm:h-[500px] lg:h-[560px]">
+              <div className="absolute inset-0 lg:left-6 overflow-hidden group">
                 <img
                   src={heroImg}
                   alt="Современный телевизор после ремонта"
-                  className="size-full object-cover"
+                  className="size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                   width={832}
                   height={1120}
                 />
@@ -156,7 +162,7 @@ export function Hero() {
               </div>
 
               {/* Badge: Гарантия (top-left) */}
-              <div className="absolute -left-2 sm:-left-8 top-10 bg-accent-blue-bg border border-accent-blue-border h-[70px] w-[139px] px-5 py-4 flex items-center gap-3">
+              <div className="absolute -left-2 sm:-left-8 top-10 bg-accent-blue-bg border border-accent-blue-border h-[70px] w-[139px] px-5 py-4 flex items-center gap-3 animate-float">
                 <ShieldIcon className="size-[18px] text-accent-blue shrink-0" />
                 <div>
                   <div className="font-mono text-paper text-[14px] leading-5">ГАРАНТИЯ</div>
@@ -165,7 +171,7 @@ export function Hero() {
               </div>
 
               {/* Badge: Выезд (right) */}
-              <div className="absolute right-2 sm:right-[-16px] top-[55%] bg-[oklch(0.20_0_0)] border border-[oklch(0.27_0_0)] h-[70px] w-[142px] px-5 py-4 flex items-center gap-3">
+              <div className="absolute right-2 sm:right-[-16px] top-[55%] bg-[oklch(0.20_0_0)] border border-[oklch(0.27_0_0)] h-[70px] w-[142px] px-5 py-4 flex items-center gap-3 animate-float-delayed">
                 <ClockIcon className="size-[18px] text-accent-yellow shrink-0" />
                 <div>
                   <div className="font-mono text-paper text-[14px] leading-5">ВЫЕЗД</div>
@@ -174,11 +180,11 @@ export function Hero() {
               </div>
 
               {/* Badge: Диагностика (bottom) */}
-              <div className="absolute left-1/2 -translate-x-1/2 bottom-2 sm:bottom-4 bg-[oklch(0.20_0_0)] border border-[oklch(0.27_0_0)] h-[42px] px-5 flex items-center gap-3 w-[211px]">
+              <div className="absolute left-1/2 -translate-x-1/2 bottom-2 sm:bottom-4 bg-[oklch(0.20_0_0)] border border-[oklch(0.27_0_0)] h-[42px] px-5 flex items-center gap-3 w-[211px] animate-float">
                 <CheckCircleIcon className="size-4 text-[oklch(0.7_0_0)] shrink-0" />
                 <span className="text-[12px] text-[oklch(0.7_0_0)]">Диагностика бесплатно</span>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
 
