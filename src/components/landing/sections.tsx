@@ -363,43 +363,49 @@ export function Breakdowns() {
     <section className="bg-paper py-32">
       <div className="mx-auto max-w-[1440px] px-5 md:px-20">
         <div className="px-0 md:px-6">
-          <SectionEyebrow num="03" label="Причины поломок" />
-          <div className="mt-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-            <h2 className="font-mono text-ink text-[40px] sm:text-[48px] lg:text-[56px] leading-[1] tracking-[-0.01em]">
-              ПОЧЕМУ<br />ЛОМАЮТСЯ ТВ?
-            </h2>
-            <p className="text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] lg:text-right max-w-[384px]">
-              Знание причины позволяет не только устранить поломку, но и предотвратить её повторение
-            </p>
-          </div>
+          <Reveal><SectionEyebrow num="03" label="Причины поломок" /></Reveal>
+          <Reveal delay={80}>
+            <div className="mt-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+              <h2 className="font-mono text-ink text-[40px] sm:text-[48px] lg:text-[56px] leading-[1] tracking-[-0.01em]">
+                ПОЧЕМУ<br />ЛОМАЮТСЯ ТВ?
+              </h2>
+              <p className="text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] lg:text-right max-w-[384px]">
+                Знание причины позволяет не только устранить поломку, но и предотвратить её повторение
+              </p>
+            </div>
+          </Reveal>
 
           <div className="mt-16 bg-paper-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px">
-              {BREAKDOWNS.map(({ icon: Icon, pct, title, desc }) => (
-                <div key={title} className="bg-paper p-10 h-[272px] flex flex-col">
-                  <div className="flex items-start justify-between">
-                    <div className="size-10 border border-paper-3 flex items-center justify-center">
-                      <Icon className="size-[18px] text-ink" />
+              {BREAKDOWNS.map(({ icon: Icon, pct, title, desc }, i) => (
+                <Reveal key={title} variant="up" delay={(i % 3) * 100}>
+                  <div className="group card-lift bg-paper hover:bg-paper-2 p-10 h-[272px] flex flex-col">
+                    <div className="flex items-start justify-between">
+                      <div className="size-10 border border-paper-3 flex items-center justify-center">
+                        <Icon className="size-[18px] text-ink icon-pop" />
+                      </div>
+                      <span className="border border-paper-3 h-[26px] px-3 inline-flex items-center text-[12px] text-[oklch(0.45_0_0)]">{pct}</span>
                     </div>
-                    <span className="border border-paper-3 h-[26px] px-3 inline-flex items-center text-[12px] text-[oklch(0.45_0_0)]">{pct}</span>
+                    <h3 className="font-mono text-ink text-[14px] mt-8">{title}</h3>
+                    <p className="mt-3 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)]">{desc}</p>
                   </div>
-                  <h3 className="font-mono text-ink text-[14px] mt-8">{title}</h3>
-                  <p className="mt-3 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)]">{desc}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
 
-          <div className="mt-8 relative overflow-hidden h-[280px]">
-            <img src={breakdownsImg} alt="Инструменты и компоненты для ремонта" className="absolute inset-0 size-full object-cover" loading="lazy" />
-            <div className="absolute inset-0 bg-ink/70" />
-            <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
-              <p className="font-mono text-paper text-[24px] sm:text-[32px] tracking-[-0.01em]">ЛЮБАЯ ПОЛОМКА — НЕ ПРИГОВОР</p>
-              <p className="mt-3 text-[14px] text-[oklch(0.7_0_0)] max-w-[600px]">
-                Мы восстанавливаем 97% телевизоров, которые к нам приносят
-              </p>
+          <Reveal variant="scale" delay={100}>
+            <div className="mt-8 relative overflow-hidden h-[280px] group">
+              <img src={breakdownsImg} alt="Инструменты и компоненты для ремонта" className="absolute inset-0 size-full object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-110" loading="lazy" />
+              <div className="absolute inset-0 bg-ink/70" />
+              <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
+                <p className="font-mono text-paper text-[24px] sm:text-[32px] tracking-[-0.01em]">ЛЮБАЯ ПОЛОМКА — НЕ ПРИГОВОР</p>
+                <p className="mt-3 text-[14px] text-[oklch(0.7_0_0)] max-w-[600px]">
+                  Мы восстанавливаем 97% телевизоров, которые к нам приносят
+                </p>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
