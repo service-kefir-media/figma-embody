@@ -652,29 +652,33 @@ export function Team() {
           </div>
 
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {TEAM.map(m => (
-              <div key={m.name} className="bg-paper-2">
-                <div className="h-[280px] overflow-hidden">
-                  <img src={m.img} alt={m.name} className="size-full object-cover" loading="lazy" />
-                </div>
-                <div className="p-6">
-                  <h3 className="font-mono text-ink text-[14px]">{m.name}</h3>
-                  <p className="mt-2 text-[14px] text-[oklch(0.45_0_0)]">{m.role}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    <span className="border border-line-light h-[26px] px-3 inline-flex items-center text-[12px] text-[oklch(0.45_0_0)]">{m.years}</span>
-                    <span className="text-[12px] text-[oklch(0.45_0_0)] inline-flex items-center">{m.spec}</span>
+            {TEAM.map((m, i) => (
+              <Reveal key={m.name} variant="up" delay={i * 100}>
+                <div className="group card-lift bg-paper-2 hover:bg-paper-3">
+                  <div className="h-[280px] overflow-hidden">
+                    <img src={m.img} alt={m.name} className="size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" loading="lazy" />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-mono text-ink text-[14px] transition-colors group-hover:text-accent-blue">{m.name}</h3>
+                    <p className="mt-2 text-[14px] text-[oklch(0.45_0_0)]">{m.role}</p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      <span className="border border-line-light h-[26px] px-3 inline-flex items-center text-[12px] text-[oklch(0.45_0_0)]">{m.years}</span>
+                      <span className="text-[12px] text-[oklch(0.45_0_0)] inline-flex items-center">{m.spec}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-12 border border-line-light p-8">
-            <p className="font-mono text-ink text-[14px]">СЕРТИФИКАЦИЯ И ОБУЧЕНИЕ</p>
-            <p className="mt-3 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] max-w-[700px]">
-              Все мастера TeleFix регулярно проходят профессиональное обучение в авторизованных центрах Samsung, LG и Sony. Мы используем оригинальные комплектующие и сертифицированное диагностическое оборудование.
-            </p>
-          </div>
+          <Reveal delay={100}>
+            <div className="mt-12 border border-line-light p-8 transition-colors hover:border-ink">
+              <p className="font-mono text-ink text-[14px]">СЕРТИФИКАЦИЯ И ОБУЧЕНИЕ</p>
+              <p className="mt-3 text-[14px] leading-[1.625] text-[oklch(0.45_0_0)] max-w-[700px]">
+                Все мастера TeleFix регулярно проходят профессиональное обучение в авторизованных центрах Samsung, LG и Sony. Мы используем оригинальные комплектующие и сертифицированное диагностическое оборудование.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
