@@ -1,17 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createServerFileRoute } from "@tanstack/react-start/server";
 
-export const Route = createFileRoute("/sitemap.xml")({
-  server: {
-    handlers: {
-      GET: () => {
-        const base = "https://figma-embody.lovable.app";
-        const today = new Date().toISOString().split("T")[0];
-        const xml = `<?xml version="1.0" encoding="UTF-8"?>
+export const ServerRoute = createServerFileRoute("/sitemap.xml").methods({
+  GET: () => {
+    const base = "https://figma-embody.lovable.app";
+    const today = new Date().toISOString().split("T")[0];
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${base}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
 </urlset>`;
-        return new Response(xml, { headers: { "Content-Type": "application/xml" } });
-      },
-    },
+    return new Response(xml, { headers: { "Content-Type": "application/xml" } });
   },
 });
