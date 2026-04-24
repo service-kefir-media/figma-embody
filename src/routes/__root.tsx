@@ -43,6 +43,27 @@ const localBusinessLd = {
   areaServed: { "@type": "Place", name: "Мурино, Ленинградская область" },
 };
 
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    { "@type": "Question", name: "Сколько стоит диагностика телевизора?", acceptedAnswer: { "@type": "Answer", text: "Диагностика телевизора абсолютно бесплатна. Мастер приедет к вам домой, осмотрит телевизор и назовёт точную стоимость ремонта. Вы платите только за фактически выполненные работы и запасные части." } },
+    { "@type": "Question", name: "Как быстро мастер приедет?", acceptedAnswer: { "@type": "Answer", text: "В среднем мастер приезжает в течение 60 минут после вашего звонка по Мурино и ближайшим районам. Работаем ежедневно с 7:00 до 23:00." } },
+    { "@type": "Question", name: "Даёте ли гарантию на ремонт?", acceptedAnswer: { "@type": "Answer", text: "Да, на все виды работ мы предоставляем официальную гарантию 12 месяцев. Гарантийный талон выдаётся вместе с чеком и договором." } },
+    { "@type": "Question", name: "Какие марки телевизоров ремонтируете?", acceptedAnswer: { "@type": "Answer", text: "Samsung, LG, Sony, Philips, Panasonic, Hisense, TCL, Xiaomi, Toshiba, Sharp, Haier, BBK, Dexp и другие — более 50 брендов." } },
+    { "@type": "Question", name: "Нужно ли везти телевизор в сервис?", acceptedAnswer: { "@type": "Answer", text: "В большинстве случаев — нет. До 80% поломок мастер устраняет прямо у вас дома." } },
+    { "@type": "Question", name: "Как оплатить ремонт?", acceptedAnswer: { "@type": "Answer", text: "Принимаем наличные, перевод по СБП и оплату картой. Оплата только после выполнения работ — никакой предоплаты." } },
+  ],
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Главная", item: SITE_URL },
+  ],
+};
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -101,6 +122,14 @@ export const Route = createRootRoute({
       {
         type: "application/ld+json",
         children: JSON.stringify(localBusinessLd),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(faqLd),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(breadcrumbLd),
       },
     ],
   }),
