@@ -71,7 +71,7 @@ export function Header() {
     <header className="bg-ink border-b border-line-darker">
       <div className="mx-auto max-w-[1440px] px-5 md:px-20">
         <div className="flex items-center justify-between gap-6 px-0 md:px-6 h-20">
-          <a href="#" className="flex items-center gap-2 shrink-0" aria-label="TeleFix — главная">
+          <a href="/" className="flex items-center gap-2 shrink-0" aria-label="TeleFix — главная">
             <span className="bg-paper rounded-md size-8 flex items-center justify-center">
               <TvIcon className="size-4 text-ink" />
             </span>
@@ -516,7 +516,7 @@ const REVIEWS = [
 
 export function Reviews() {
   return (
-    <section className="bg-ink py-32">
+    <section id="reviews" className="bg-ink py-32">
       <div className="mx-auto max-w-[1440px] px-5 md:px-20">
         <div className="px-0 md:px-6">
           <div className="flex flex-col gap-6">
@@ -595,7 +595,7 @@ const FAQ = [
 
 export function Faq() {
   return (
-    <section className="bg-paper-2 py-32">
+    <section id="faq" className="bg-paper-2 py-32">
       <div className="mx-auto max-w-[1440px] px-5 md:px-20">
         <div className="px-0 md:px-6">
           <SectionEyebrow num="06" label="FAQ" />
@@ -891,8 +891,7 @@ export function Footer() {
         <div className="px-0 md:px-6 py-8 border-t border-ink flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <p className="text-[12px] text-line-dark">© 2019–2026 TeleFix. Все права защищены.</p>
           <div className="flex flex-wrap gap-6">
-            <a href="#" className="text-[12px] text-muted-paper hover:text-paper transition-colors">Политика конфиденциальности</a>
-            <a href="#" className="text-[12px] text-muted-paper hover:text-paper transition-colors">Условия использования</a>
+            <a href={`tel:${PHONE_TEL}`} className="text-[12px] text-muted-paper hover:text-paper transition-colors">Связаться: {PHONE}</a>
           </div>
         </div>
       </div>
