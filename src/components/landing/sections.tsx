@@ -749,18 +749,28 @@ export function Contacts() {
                   ))}
                 </div>
 
-                <a
-                  href="https://yandex.ru/maps/?text=Мурино%20Петровский%20бульвар%206к2"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-10 group border border-line-dark h-[200px] flex flex-col items-center justify-center text-center px-6 transition-colors hover:border-paper"
-                >
+                <div className="mt-10 group border border-line-dark min-h-[200px] flex flex-col items-center justify-center text-center px-6 py-6 transition-colors hover:border-paper">
                   <MapPinIcon className="size-4 text-accent-blue animate-pulse-soft" />
                   <p className="mt-3 text-[14px] text-paper">Петровский бул., 6к2, Мурино</p>
-                  <span className="btn-anim mt-4 border border-line-dark h-[34px] px-4 inline-flex items-center text-[14px] text-paper group-hover:bg-[oklch(0.22_0_0)]">
-                    Открыть в Яндекс.Картах →
-                  </span>
-                </a>
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                    <a
+                      href="https://yandex.ru/maps/?text=Мурино%20Петровский%20бульвар%206к2"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-anim border border-line-dark h-[34px] px-4 inline-flex items-center text-[14px] text-paper hover:bg-[oklch(0.22_0_0)]"
+                    >
+                      Яндекс.Карты →
+                    </a>
+                    <a
+                      href="https://maps.app.goo.gl/q9jFVs7i9HChxmgR8"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-anim border border-line-dark h-[34px] px-4 inline-flex items-center text-[14px] text-paper hover:bg-[oklch(0.22_0_0)]"
+                    >
+                      Google Maps →
+                    </a>
+                  </div>
+                </div>
               </div>
             </Reveal>
 
